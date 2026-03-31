@@ -1,0 +1,1204 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PixelPitchPlayz | Soccer • Anime • Gaming</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #7c3aed;
+            --primary-dark: #5b21b6;
+            --accent: #06b6d4;
+            --bg-dark: #0a0a0f;
+            --bg-card: #13131f;
+            --text: #e2e8f0;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Animated Grid Background */
+        .bg-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(124, 58, 237, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(124, 58, 237, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: -2;
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: perspective(500px) rotateX(60deg) translateY(0); }
+            100% { transform: perspective(500px) rotateX(60deg) translateY(50px); }
+        }
+
+        .bg-glow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(124, 58, 237, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(6, 182, 212, 0.1) 0%, transparent 50%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1rem 5%;
+            background: rgba(10, 10, 15, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(124, 58, 237, 0.3);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 1.2rem;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 5px var(--primary)); }
+            to { filter: drop-shadow(0 0 20px var(--accent)); }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 8rem 5% 4rem;
+            position: relative;
+        }
+
+        .hero-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 2.5rem;
+            line-height: 1.4;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #fff, var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-content .subtitle {
+            font-size: 1.3rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-box {
+            background: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border: 1px solid rgba(124, 58, 237, 0.3);
+            text-align: center;
+            min-width: 120px;
+            transition: transform 0.3s;
+        }
+
+        .stat-box:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+        }
+
+        .stat-number {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 1.8rem;
+            color: var(--accent);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            box-shadow: 0 10px 30px rgba(124, 58, 237, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(124, 58, 237, 0.5);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Profile Section */
+        .profile-section {
+            position: relative;
+            display: flex;
+            justify-content: center;
+        }
+
+        .profile-wrapper {
+            position: relative;
+            width: 350px;
+            height: 350px;
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--primary);
+            box-shadow: 0 0 60px rgba(124, 58, 237, 0.5);
+            position: relative;
+            z-index: 2;
+        }
+
+        .orbit-ring {
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            right: -20px;
+            bottom: -20px;
+            border: 2px dashed rgba(124, 58, 237, 0.5);
+            border-radius: 50%;
+            animation: orbit 20s linear infinite;
+        }
+
+        .orbit-ring:nth-child(2) {
+            top: -40px;
+            left: -40px;
+            right: -40px;
+            bottom: -40px;
+            border-color: rgba(6, 182, 212, 0.3);
+            animation-direction: reverse;
+            animation-duration: 30s;
+        }
+
+        @keyframes orbit {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Content Sections */
+        section {
+            padding: 6rem 5%;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Content Grid */
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .content-card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(124, 58, 237, 0.2);
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .content-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .content-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .content-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .card-header {
+            padding: 2rem;
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.2), rgba(6, 182, 212, 0.1));
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+        }
+
+        .card-header h3 {
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .card-body {
+            padding: 2rem;
+        }
+
+        .card-body p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .tag-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tag {
+            background: rgba(124, 58, 237, 0.2);
+            color: var(--accent);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* Featured Creators Section */
+        .creators-section {
+            background: var(--bg-card);
+        }
+
+        .creators-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .creator-card {
+            background: var(--bg-dark);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid rgba(124, 58, 237, 0.2);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .creator-card.featured {
+            border-color: var(--accent);
+            box-shadow: 0 0 30px rgba(6, 182, 212, 0.2);
+        }
+
+        .creator-card.featured::after {
+            content: '★ FAVORITE';
+            position: absolute;
+            top: 10px;
+            right: -30px;
+            background: var(--accent);
+            color: var(--bg-dark);
+            padding: 0.3rem 2.5rem;
+            font-size: 0.75rem;
+            font-weight: 800;
+            transform: rotate(45deg);
+        }
+
+        .creator-card:hover {
+            transform: scale(1.05);
+            border-color: var(--primary);
+        }
+
+        .creator-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            border: 3px solid var(--primary);
+            object-fit: cover;
+        }
+
+        .creator-card h4 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: white;
+        }
+
+        .creator-card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .creator-stats {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .creator-btn {
+            display: inline-block;
+            padding: 0.6rem 1.5rem;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .creator-btn:hover {
+            background: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        /* Live Subscriber Counter */
+        .sub-counter {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            padding: 4rem 5%;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sub-counter::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(255,255,255,0.03) 10px,
+                rgba(255,255,255,0.03) 20px
+            );
+            animation: slide 20s linear infinite;
+        }
+
+        @keyframes slide {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .counter-wrapper {
+            position: relative;
+            z-index: 1;
+        }
+
+        .live-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255,0,0,0.2);
+            color: #ff4444;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(255,0,0,0.3);
+        }
+
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            background: #ff4444;
+            border-radius: 50%;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .sub-number {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 4rem;
+            color: white;
+            margin: 1rem 0;
+            text-shadow: 0 0 30px rgba(255,255,255,0.5);
+        }
+
+        /* Video Gallery */
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .video-item {
+            background: var(--bg-card);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid rgba(124, 58, 237, 0.2);
+            transition: all 0.3s;
+        }
+
+        .video-item:hover {
+            transform: scale(1.02);
+            border-color: var(--primary);
+        }
+
+        .video-thumb {
+            width: 100%;
+            height: 220px;
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .play-btn {
+            width: 60px;
+            height: 60px;
+            background: rgba(255,255,255,0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--primary);
+            transition: all 0.3s;
+        }
+
+        .video-item:hover .play-btn {
+            transform: scale(1.2);
+            background: white;
+        }
+
+        .video-info {
+            padding: 1.5rem;
+        }
+
+        .video-info h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: white;
+        }
+
+        .video-meta {
+            display: flex;
+            gap: 1rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Community Section */
+        .community-section {
+            text-align: center;
+        }
+
+        .discord-widget {
+            max-width: 800px;
+            margin: 2rem auto;
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 3rem;
+            border: 1px solid rgba(124, 58, 237, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg-dark);
+            border-top: 1px solid rgba(124, 58, 237, 0.3);
+            padding: 4rem 5% 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 1.5rem;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .socials {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .social-icon {
+            width: 45px;
+            height: 45px;
+            border: 2px solid var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text);
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 1.2rem;
+        }
+
+        .social-icon:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-5px) rotate(360deg);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 968px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .hero-content h1 {
+                font-size: 1.8rem;
+            }
+            
+            .profile-wrapper {
+                width: 250px;
+                height: 250px;
+                margin: 0 auto;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .sub-number {
+                font-size: 2.5rem;
+            }
+            
+            .video-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animations */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Loading Animation */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-dark);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.5s;
+        }
+
+        .loader.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loader-text {
+            font-family: 'Press Start 2P', cursive;
+            color: var(--primary);
+            animation: pulse 1.5s infinite;
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loader" id="loader">
+        <div class="loader-text">LOADING...</div>
+    </div>
+
+    <!-- Background Effects -->
+    <div class="bg-grid"></div>
+    <div class="bg-glow"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">⚡ PIXELPITCHPLAYZ</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#content">Content</a></li>
+            <li><a href="#creators">Favorites</a></li>
+            <li><a href="#videos">Videos</a></li>
+            <li><a href="#community">Community</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-container">
+            <div class="hero-content fade-up">
+                <h1>Welcome to PixelPitchPlayz</h1>
+                <p class="subtitle">Creating epic content about Soccer, Anime & Gaming. Join the adventure! 🎮⚽🎌</p>
+                
+                <div class="hero-stats">
+                    <div class="stat-box">
+                        <span class="stat-number" id="subCount">466</span>
+                        <span class="stat-label">Subscribers</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-number">71</span>
+                        <span class="stat-label">Videos</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-number">3</span>
+                        <span class="stat-label">Categories</span>
+                    </div>
+                </div>
+
+                <div class="cta-group">
+                    <a href="https://www.youtube.com/@PixelPichPlayz" target="_blank" class="btn btn-primary">
+                        ▶ Subscribe Now
+                    </a>
+                    <a href="#videos" class="btn btn-secondary">
+                        🎬 Watch Videos
+                    </a>
+                </div>
+            </div>
+
+            <div class="profile-section fade-up">
+                <div class="profile-wrapper">
+                    <div class="orbit-ring"></div>
+                    <div class="orbit-ring"></div>
+                    <img src="https://i.imgur.com/JR7f3Zq.jpg" alt="PixelPitchPlayz" class="profile-img">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Subscriber Counter -->
+    <section class="sub-counter">
+        <div class="counter-wrapper">
+            <div class="live-badge">
+                <span class="live-dot"></span>
+                LIVE SUBSCRIBER COUNT
+            </div>
+            <div class="sub-number" id="liveCounter">466</div>
+            <p style="color: rgba(255,255,255,0.8); font-size: 1.1rem;">Help us reach 500 subscribers! 🚀</p>
+        </div>
+    </section>
+
+    <!-- Content Categories -->
+    <section id="content">
+        <div class="section-header fade-up">
+            <h2>My Content</h2>
+            <p>Explore videos across three awesome categories. Something for everyone!</p>
+        </div>
+        
+        <div class="content-grid">
+            <div class="content-card fade-up">
+                <div class="card-header">
+                    <span class="card-icon">⚽</span>
+                    <h3>Soccer/Football</h3>
+                </div>
+                <div class="card-body">
+                    <p>FIFA gameplay, match highlights, skill compilations, and football discussions. From virtual pitches to real stadiums!</p>
+                    <div class="tag-list">
+                        <span class="tag">FIFA</span>
+                        <span class="tag">Gameplay</span>
+                        <span class="tag">Highlights</span>
+                        <span class="tag">Skills</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-card fade-up">
+                <div class="card-header">
+                    <span class="card-icon">🎌</span>
+                    <h3>Anime</h3>
+                </div>
+                <div class="card-body">
+                    <p>Reviews, reactions, recommendations, and deep dives into the best anime series. From shonen to slice of life!</p>
+                    <div class="tag-list">
+                        <span class="tag">Reviews</span>
+                        <span class="tag">Reactions</span>
+                        <span class="tag">Top 10s</span>
+                        <span class="tag">Discussions</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-card fade-up">
+                <div class="card-header">
+                    <span class="card-icon">🎮</span>
+                    <h3>Gaming</h3>
+                </div>
+                <div class="card-body">
+                    <p>Let's plays, walkthroughs, funny moments, and gaming adventures. Join the quest and level up together!</p>
+                    <div class="tag-list">
+                        <span class="tag">Let's Play</span>
+                        <span class="tag">Walkthroughs</span>
+                        <span class="tag">Funny Moments</span>
+                        <span class="tag">Adventure</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Favorite Creators Section -->
+    <section class="creators-section" id="creators">
+        <div class="section-header fade-up">
+            <h2>My Favorite YouTubers</h2>
+            <p>Creators who inspire me and content I love to watch!</p>
+        </div>
+
+        <div class="creators-grid">
+            <!-- Bionic - Featured -->
+            <div class="creator-card featured fade-up">
+                <img src="https://yt3.googleusercontent.com/ytc/AIdro_k-Pq1CjdFOqP6hF1AqTj1hMA1QqEZ8hB5sHk8T=s176-c-k-c0x00ffffff-no-rj" alt="Bionic" class="creator-avatar">
+                <h4>🔥 Bionic</h4>
+                <p>Minecraft content creator with epic challenges and entertaining gameplay!</p>
+                <div class="creator-stats">
+                    <span>⚡ 5M+ Subs</span>
+                    <span>🎮 Minecraft</span>
+                </div>
+                <a href="https://www.youtube.com/@Bionic" target="_blank" class="creator-btn">Watch Channel</a>
+            </div>
+
+            <!-- Minecraft Creators -->
+            <div class="creator-card fade-up">
+                <img src="https://yt3.googleusercontent.com/ytc/AIdro_n0QjXRO5E1--N6zTP9c0nexAJR8iEjpA0FGFz0=s176-c-k-c0x00ffffff-no-rj" alt="Dream" class="creator-avatar">
+                <h4>Dream</h4>
+                <p>The legend of Minecraft speedrunning and manhunt videos!</p>
+                <div class="creator-stats">
+                    <span>⚡ 30M+ Subs</span>
+                    <span>🏃 Speedrun</span>
+                </div>
+                <a href="https://www.youtube.com/@Dream" target="_blank" class="creator-btn">Watch Channel</a>
+            </div>
+
+            <div class="creator-card fade-up">
+                <img src="https://yt3.googleusercontent.com/ytc/AIdro_k-Pq1CjdFOqP6hF1AqTj1hMA1QqEZ8hB5sHk8T=s176-c-k-c0x00ffffff-no-rj" alt="MrBeast Gaming" class="creator-avatar">
+                <h4>MrBeast Gaming</h4>
+                <p>Epic gaming challenges with huge prizes and entertainment!</p>
+                <div class="creator-stats">
+                    <span>⚡ 40M+ Subs</span>
+                    <span>💰 Challenges</span>
+                </div>
+                <a href="https://www.youtube.com/@MrBeastGaming" target="_blank" class="creator-btn">Watch Channel</a>
+            </div>
+
+            <div class="creator-card fade-up">
+                <img src="https://yt3.googleusercontent.com/ytc/AIdro_lx5P5zVXHfCjIpDkR3jPjUuVZQm0_6sQ=s176-c-k-c0x00ffffff-no-rj" alt="Technoblade" class="creator-avatar">
+                <h4>Technoblade</h4>
+                <p>The king of Minecraft PvP and Hypixel. Never forgotten! 🐷👑</p>
+                <div class="creator-stats">
+                    <span>⚡ 11M+ Subs</span>
+                    <span>⚔️ PvP Legend</span>
+                </div>
+                <a href="https://www.youtube.com/@Technoblade" target="_blank" class="creator-btn">Watch Channel</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Latest Videos -->
+    <section id="videos">
+        <div class="section-header fade-up">
+            <h2>Latest Videos</h2>
+            <p>Check out my newest content and don't forget to subscribe!</p>
+        </div>
+
+        <div class="video-grid">
+            <div class="video-item fade-up">
+                <div class="video-thumb">
+                    <div class="play-btn">▶</div>
+                </div>
+                <div class="video-info">
+                    <h4>Epic FIFA Match - Last Minute Goal!</h4>
+                    <div class="video-meta">
+                        <span>⚽ Soccer</span>
+                        <span>•</span>
+                        <span>2 days ago</span>
+                        <span>•</span>
+                        <span>1.2K views</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="video-item fade-up">
+                <div class="video-thumb" style="background: linear-gradient(135deg, #ec4899, #8b5cf6);">
+                    <div class="play-btn">▶</div>
+                </div>
+                <div class="video-info">
+                    <h4>Anime Review: Best New Series 2026</h4>
+                    <div class="video-meta">
+                        <span>🎌 Anime</span>
+                        <span>•</span>
+                        <span>5 days ago</span>
+                        <span>•</span>
+                        <span>856 views</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="video-item fade-up">
+                <div class="video-thumb" style="background: linear-gradient(135deg, #10b981, #3b82f6);">
+                    <div class="play-btn">▶</div>
+                </div>
+                <div class="video-info">
+                    <h4>Minecraft Survival Let's Play #12</h4>
+                    <div class="video-meta">
+                        <span>🎮 Gaming</span>
+                        <span>•</span>
+                        <span>1 week ago</span>
+                        <span>•</span>
+                        <span>2.1K views</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="video-item fade-up">
+                <div class="video-thumb" style="background: linear-gradient(135deg, #f59e0b, #ef4444);">
+                    <div class="play-btn">▶</div>
+                </div>
+                <div class="video-info">
+                    <h4>Top 10 Anime Openings Reaction</h4>
+                    <div class="video-meta">
+                        <span>🎌 Anime</span>
+                        <span>•</span>
+                        <span>1 week ago</span>
+                        <span>•</span>
+                        <span>1.5K views</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 3rem;">
+            <a href="https://www.youtube.com/@PixelPichPlayz/videos" target="_blank" class="btn btn-primary">
+                View All 71 Videos →
+            </a>
+        </div>
+    </section>
+
+    <!-- Community Section -->
+    <section class="community-section" id="community">
+        <div class="section-header fade-up">
+            <h2>Join The Community</h2>
+            <p>Connect with me and other fans. Be part of the PixelPitchPlayz family!</p>
+        </div>
+
+        <div class="discord-widget fade-up">
+            <h3 style="font-size: 2rem; margin-bottom: 1rem; color: var(--accent);">💬 Discord Server</h3>
+            <p style="color: var(--text-muted); margin-bottom: 2rem; font-size: 1.1rem;">
+                Chat with me and the community, get video updates, and participate in exclusive events!
+            </p>
+            <a href="#" class="btn btn-primary">Join Discord Server</a>
+            <p style="margin-top: 1rem; color: var(--text-muted); font-size: 0.9rem;">
+                Coming Soon! 🚀
+            </p>
+        </div>
+
+        <div class="socials fade-up">
+            <a href="https://www.youtube.com/@PixelPichPlayz" target="_blank" class="social-icon" title="YouTube">▶</a>
+            <a href="#" class="social-icon" title="Discord">💬</a>
+            <a href="#" class="social-icon" title="Twitter/X">🐦</a>
+            <a href="#" class="social-icon" title="Instagram">📷</a>
+            <a href="#" class="social-icon" title="TikTok">🎵</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">⚡ PIXELPITCHPLAYZ</div>
+            <p style="color: var(--text-muted); margin-bottom: 1rem;">
+                Soccer • Anime • Gaming | Creating content with passion! 🎮⚽🎌
+            </p>
+            
+            <div class="footer-links">
+                <a href="#home">Home</a>
+                <a href="#content">Content</a>
+                <a href="#creators">Favorites</a>
+                <a href="#videos">Videos</a>
+                <a href="#community">Community</a>
+            </div>
+
+            <div class="socials">
+                <a href="https://www.youtube.com/@PixelPichPlayz" target="_blank" class="social-icon">▶</a>
+                <a href="#" class="social-icon">💬</a>
+                <a href="#" class="social-icon">🐦</a>
+                <a href="#" class="social-icon">📷</a>
+            </div>
+
+            <p style="color: #475569; margin-top: 2rem; font-size: 0.9rem;">
+                © 2026 PixelPitchPlayz. All rights reserved. | Made with 💜 for the community
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Remove loader
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loader').classList.add('hidden');
+            }, 1000);
+        });
+
+        // Live subscriber counter simulation
+        let currentSubs = 466;
+        const targetSubs = 500;
+        const counter = document.getElementById('liveCounter');
+        const subCount = document.getElementById('subCount');
+
+        function updateCounter() {
+            // Simulate random subscriber growth
+            if (Math.random() > 0.7 && currentSubs < targetSubs) {
+                currentSubs++;
+                counter.textContent = currentSubs;
+                subCount.textContent = currentSubs;
+                
+                // Add pulse effect
+                counter.style.transform = 'scale(1.2)';
+                setTimeout(() => {
+                    counter.style.transform = 'scale(1)';
+                }, 200);
+            }
+        }
+
+        setInterval(updateCounter, 5000); // Update every 5 seconds
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Parallax effect for background
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallax = document.querySelector('.bg-grid');
+            parallax.style.transform = `perspective(500px) rotateX(60deg) translateY(${scrolled * 0.5}px)`;
+        });
+
+        // Dynamic stats animation on load
+        const animateStats = () => {
+            const stats = document.querySelectorAll('.stat-number');
+            stats.forEach(stat => {
+                const target = parseInt(stat.textContent);
+                let current = 0;
+                const increment = target / 30;
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        stat.textContent = target;
+                        clearInterval(timer);
+                    } else {
+                        stat.textContent = Math.floor(current);
+                    }
+                }, 50);
+            });
+        };
+
+        // Trigger stats animation when hero is visible
+        const heroObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateStats();
+                    heroObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        heroObserver.observe(document.querySelector('.hero'));
+    </script>
+</body>
+</html>
+<html>
